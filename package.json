@@ -1,6 +1,6 @@
 {
   "name": "homebridge-gpio-device-autom-pi5",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Homebridge plugin exposing GPIO devices as HomeKit accessories, visible to Apple Home automations, ported to the Raspberry Pi 5 / RP1 character-device GPIO (libgpiod) — runs on Ubuntu 24.04 LTS. Fork of homebridge-gpio-device-autom.",
   "main": "index.js",
   "keywords": [
@@ -31,6 +31,20 @@
   "author": "piotranonimowy",
   "license": "ISC",
   "dependencies": {
-    "node-libgpiod": "^0.6.0"
-  }
+    "bindings": "^1.5.0",
+    "nan": "^2.27.0"
+  },
+  "gypfile": true,
+  "scripts": {
+    "install": "node-gyp rebuild"
+  },
+  "files": [
+    "index.js",
+    "lib/",
+    "vendor/",
+    "binding.gyp",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ]
 }

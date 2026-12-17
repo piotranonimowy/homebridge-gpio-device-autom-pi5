@@ -6,7 +6,7 @@ This is a **Raspberry Pi 5 port** of `homebridge-gpio-device-autom`. The Pi 5 re
 Broadcom GPIO block with the in-house **RP1** controller, which removed the legacy sysfs
 interface (`/sys/class/gpio`) that the original `onoff` dependency relied on. This fork drops
 `onoff` and drives the GPIO header through the modern **libgpiod character device**
-(`/dev/gpiochip0`) via `node-libgpiod`. It is verified against **Ubuntu 24.04 LTS**
+(`/dev/gpiochip0`) via a vendored, Node 26-compatible build of `node-libgpiod`. It is verified against **Ubuntu 24.04 LTS**
 (libgpiod 1.6.3). The HomeKit/automation behaviour and the device configuration format below
 are unchanged from the upstream fork.
 
@@ -34,8 +34,8 @@ Note: `Speaker`, `Microphone`, and `Doorbell` are not first-class services in th
 
 1. Install Node.js 18 LTS or newer.
 2. Install Homebridge: `npm install -g homebridge`
-3. Install the libgpiod build prerequisites (the `node-libgpiod` native addon compiles
-   against these). On Ubuntu 24.04 these provide libgpiod **1.6.3**:
+3. Install the libgpiod build prerequisites (the plugin compiles its bundled `node-libgpiod` native addon
+   against these on install). On Ubuntu 24.04 these provide libgpiod **1.6.3**:
    ```
    sudo apt-get update
    sudo apt-get install -y gpiod libgpiod-dev build-essential python3

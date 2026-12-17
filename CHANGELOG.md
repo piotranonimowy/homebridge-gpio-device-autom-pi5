@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.2 — Node 26 / Homebridge 2.5 compatibility
+
+- Fixes `Could not locate the bindings file` on Node 26 (bundled with recent
+  Homebridge releases): upstream `node-libgpiod@0.6.0` failed to compile because
+  V8 removed `v8::Context::GetIsolate()`.
+- `node-libgpiod` is now **vendored** under `vendor/node-libgpiod/` with a
+  one-line patch (`v8::Isolate::GetCurrent()`), and compiled by this plugin's own
+  `binding.gyp`. This also drops upstream's pinned `node-gyp@9.4.1` in favour of
+  the `node-gyp` bundled with npm.
+- Verified build + load on Node 22, 24 and 26 against libgpiod 1.6.3.
+- No configuration or behaviour changes.
+
 ## 0.5.1 — Auto-detect the RP1 gpiochip
 
 - The 40-pin header chip is now **auto-detected** by locating the gpiochip
